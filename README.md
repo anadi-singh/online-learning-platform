@@ -127,10 +127,10 @@ These are local test accounts only – change the password before deploying anyw
 
 | Account | Prepared state |
 |---|---|
-| `student@elearning.test` (Mia) | Java course: 5 of 6 lessons done, assignment 1 passed, assignment 2 waiting for a grade → completing the last lesson + grading = certificate |
+| `student@elearning.test` (Mia) | Java course: 8 of 9 lessons done, assignment 1 passed, assignment 2 waiting for a grade → completing the last lesson + grading = certificate |
 | `student2@elearning.test` (Arjun) | late submission in Java; already has a certificate for Project Management |
 | `student3@elearning.test` (Lena) | fresh student, enrolled nowhere |
-| `instructor@elearning.test` (Laura) | teaches Java, SQL and a course that has already ended |
+| `instructor@elearning.test` (Laura) | teaches Java, SQL, Python (new, nobody enrolled yet) and a course that has already ended |
 | `instructor2@elearning.test` (Marco) | teaches Project Management |
 | `admin@elearning.test` | user management, Excel import, performance benchmark |
 

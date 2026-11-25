@@ -54,6 +54,19 @@ public class DemoDataSeeder implements ApplicationRunner {
     private static final String YT_SQL_KEYS = "https://www.youtube.com/watch?v=FCtGbrou5DM";        // minderchen - Tables, Primary and Foreign Keys
     private static final String YT_PM_PROJECT = "https://www.youtube.com/watch?v=crDkzthtsHA";      // Stuart Taylor - What is a Project?
     private static final String YT_HTML = "https://www.youtube.com/watch?v=ok-plXXHlWw";            // Fireship - HTML in 100 Seconds
+    private static final String YT_JAVA_SETUP = "https://www.youtube.com/watch?v=esBc8rp7GFU";      // Code With Miracle - Set Up IntelliJ IDEA & JDK
+    private static final String YT_JAVA_INHERITANCE = "https://www.youtube.com/watch?v=gc216ndOrb4"; // Bill Barnum - Inheritance and Polymorphism
+    private static final String YT_JAVA_COLLECTIONS = "https://www.youtube.com/watch?v=wLNk2725t2g"; // Kavi Coder - List, Set, Map Explained
+    private static final String YT_SQL_NORMALIZATION = "https://www.youtube.com/watch?v=FzVCGou8SMA"; // DbSchema - Learn Database Normalization Fast
+    private static final String YT_SQL_JOINS = "https://www.youtube.com/watch?v=hi-t2RWw1BQ";       // JaneExplainsIT - SQL JOINs Explained
+    private static final String YT_SQL_GROUP_BY = "https://www.youtube.com/watch?v=VQf0V6Wwbf4";    // Neso Academy - GROUP BY and HAVING
+    private static final String YT_PM_SCRUM = "https://www.youtube.com/watch?v=9TycLR0TqFA";        // Uzility - Introduction to Scrum
+    private static final String YT_CSS = "https://www.youtube.com/watch?v=OEV8gMkCHXQ";             // Fireship - CSS in 100 Seconds
+    private static final String YT_PY_OVERVIEW = "https://www.youtube.com/watch?v=x7X9w_GIm1s";     // Fireship - Python in 100 Seconds
+    private static final String YT_PY_VARIABLES = "https://www.youtube.com/watch?v=PQWcz5q8xCY";    // LetsProblemTheSolve - Variables, Data Types
+    private static final String YT_PY_LOOPS = "https://www.youtube.com/watch?v=6iF8Xb7Z3wQ";        // Corey Schafer - Loops and Iterations
+    private static final String YT_PY_FUNCTIONS = "https://www.youtube.com/watch?v=0d4KCjn_8yk";    // Tech With Nanor - Python Functions
+    private static final String YT_PY_LISTS = "https://www.youtube.com/watch?v=RQdpQHhc9oY";        // TechNut - Lists and Dictionaries
 
     private final boolean enabled;
     private final String demoPassword;
@@ -105,15 +118,18 @@ public class DemoDataSeeder implements ApplicationRunner {
         Lesson j12 = lesson(j1, new TextLesson("Installing the JDK and IntelliJ", 10,
                 "Install JDK 21 (Temurin) and IntelliJ IDEA Community. Create a new Maven project, "
                         + "add a class with a main method and run it. If you see 'Hello, Java' you are ready."));
+        Lesson j13 = lesson(j1, new VideoLesson("Setting up IntelliJ step by step", 5, YT_JAVA_SETUP));
         CourseModule j2 = module(java, "Object-oriented programming");
         Lesson j21 = lesson(j2, new VideoLesson("Classes and objects", 6, YT_JAVA_CLASSES));
         Lesson j22 = lesson(j2, new TextLesson("Inheritance and polymorphism", 15,
                 "A subclass extends a superclass and inherits its fields and methods. Overriding a method lets "
                         + "each subclass behave differently while callers use the common type - that is polymorphism."));
+        Lesson j23 = lesson(j2, new VideoLesson("Inheritance and polymorphism in code", 31, YT_JAVA_INHERITANCE));
         CourseModule j3 = module(java, "Collections and exceptions");
         Lesson j31 = lesson(j3, new TextLesson("Lists, sets and maps", 15,
                 "ArrayList keeps order and allows duplicates, HashSet removes duplicates, and HashMap finds a value "
                         + "by its key in constant time on average. Choose the collection by how you access the data."));
+        Lesson j33 = lesson(j3, new VideoLesson("List, Set and Map in practice", 11, YT_JAVA_COLLECTIONS));
         Lesson j32 = lesson(j3, new VideoLesson("Handling exceptions", 5, YT_JAVA_EXCEPTIONS));
         Assignment ja1 = assignment(java, "Bank account class",
                 "Write a BankAccount class with deposit and withdraw. Withdrawing more than the balance must throw an exception.",
@@ -130,10 +146,13 @@ public class DemoDataSeeder implements ApplicationRunner {
         lesson(s1, new TextLesson("Normal forms in short", 12,
                 "First normal form: atomic values. Second: no partial dependency on a composite key. "
                         + "Third: no dependency between non-key columns. In practice: one fact in one place."));
+        lesson(s1, new VideoLesson("Normalization walkthrough", 4, YT_SQL_NORMALIZATION));
         CourseModule s2 = module(sql, "Querying");
         lesson(s2, new TextLesson("JOIN, GROUP BY and HAVING", 20,
                 "INNER JOIN keeps matching rows, LEFT JOIN keeps all rows of the left table. GROUP BY builds groups "
                         + "for aggregate functions such as COUNT and AVG; HAVING filters groups after aggregation."));
+        lesson(s2, new VideoLesson("JOIN types visualised", 7, YT_SQL_JOINS));
+        lesson(s2, new VideoLesson("GROUP BY and HAVING by example", 8, YT_SQL_GROUP_BY));
         assignment(sql, "Design a schema", "Draw an E/R diagram for a small library and write the CREATE TABLE statements.",
                 today.plusDays(25), 50);
 
@@ -146,6 +165,7 @@ public class DemoDataSeeder implements ApplicationRunner {
         Lesson p12 = lesson(p1, new TextLesson("Scrum in five minutes", 8,
                 "Scrum works in short sprints. The product owner orders the backlog, the team plans a sprint, "
                         + "meets daily, shows the result in a review and improves in the retrospective."));
+        Lesson p13 = lesson(p1, new VideoLesson("Scrum explained", 8, YT_PM_SCRUM));
         Assignment pa1 = assignment(pm, "Project charter", "Write a one-page charter for a project of your choice.",
                 today.minusDays(10), 20);
 
@@ -157,6 +177,40 @@ public class DemoDataSeeder implements ApplicationRunner {
         lesson(w1, new VideoLesson("HTML in 100 seconds", 3, YT_HTML));
         lesson(w1, new TextLesson("Your first HTML page", 10,
                 "Every page has a head and a body. Headings use h1 to h6, paragraphs use p and links use a with href."));
+        CourseModule w2 = module(web, "CSS");
+        lesson(w2, new VideoLesson("CSS in 100 seconds", 3, YT_CSS));
+        lesson(w2, new TextLesson("Selectors and the box model", 10,
+                "A selector picks elements (p, .class, #id) and the rules inside the braces style them. Every element "
+                        + "is a box: content, then padding, then border, then margin."));
+
+        // ---------------------------------------------------------------- Python course (new, nobody enrolled yet)
+        Course python = course("Python for Beginners",
+                "Write your first Python programs: variables, loops, functions, lists and dictionaries. "
+                        + "Every topic has a short video and a reading.",
+                "Programming", laura, today.minusDays(7), today.plusDays(80));
+        CourseModule py1 = module(python, "First steps");
+        lesson(py1, new VideoLesson("Python in 100 seconds", 3, YT_PY_OVERVIEW));
+        lesson(py1, new TextLesson("Variables and data types", 10,
+                "A variable is a name for a value: age = 21. Python works out the type itself - int, float, str or bool - "
+                        + "and type(age) tells you which one you have."));
+        lesson(py1, new VideoLesson("Variables and data types explained", 14, YT_PY_VARIABLES));
+        CourseModule py2 = module(python, "Control flow");
+        lesson(py2, new TextLesson("Loops", 10,
+                "A for loop walks through a sequence: for name in names. A while loop repeats as long as a condition "
+                        + "is true. break leaves a loop early, continue skips to the next round."));
+        lesson(py2, new VideoLesson("For and while loops", 11, YT_PY_LOOPS));
+        CourseModule py3 = module(python, "Functions and collections");
+        lesson(py3, new TextLesson("Functions", 10,
+                "def defines a function with parameters; return sends a result back. Small functions with clear names "
+                        + "make a program easier to read and to test."));
+        lesson(py3, new VideoLesson("Writing your own functions", 10, YT_PY_FUNCTIONS));
+        lesson(py3, new TextLesson("Lists and dictionaries", 12,
+                "A list keeps values in order: scores = [3, 7, 9]. A dictionary maps keys to values: "
+                        + "ages = {'Mia': 23}. Use a list for sequences and a dictionary for lookups by name."));
+        lesson(py3, new VideoLesson("Lists and dictionaries in practice", 11, YT_PY_LISTS));
+        assignment(python, "Word counter",
+                "Write a function that takes a text and returns a dictionary with how often each word appears.",
+                today.plusDays(30), 50);
 
         em.flush();
 
@@ -164,7 +218,7 @@ public class DemoDataSeeder implements ApplicationRunner {
         Instant now = Instant.now();
         // Mia: Java almost finished - every lesson except the last, assignment 1 passed, assignment 2 waiting
         em.persist(new Enrollment(mia, java, at(today.minusDays(28))));
-        for (Lesson l : List.of(j11, j12, j21, j22, j31)) {
+        for (Lesson l : List.of(j11, j12, j13, j21, j22, j23, j31, j33)) {
             em.persist(new LessonProgress(mia, l, now.minusSeconds(86_400L * 3)));
         }
         Submission miaA1 = new Submission(ja1, mia, "public class BankAccount { /* deposit, withdraw, "
@@ -184,6 +238,7 @@ public class DemoDataSeeder implements ApplicationRunner {
         em.persist(new Enrollment(arjun, pm, at(today.minusDays(35))));
         em.persist(new LessonProgress(arjun, p11, now.minusSeconds(86_400L * 20)));
         em.persist(new LessonProgress(arjun, p12, now.minusSeconds(86_400L * 19)));
+        em.persist(new LessonProgress(arjun, p13, now.minusSeconds(86_400L * 18)));
         Submission arjunPa1 = new Submission(pa1, arjun, "Charter: campus app for room booking ...",
                 at(today.minusDays(12)));
         arjunPa1.grade(18, "Very clear scope.");
