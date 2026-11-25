@@ -22,7 +22,9 @@ export default function Login() {
   };
 
   return (
-    <div className="form-box">
+    <div className="auth">
+      <aside className="auth-aside"><h2>Welcome back</h2><p>Pick up your courses where you left off.</p></aside>
+      <div className="form-box">
       <h2>Log in</h2>
       <p className="muted">Mock mode: any email works. Use an email containing "instructor" to log in as an instructor.</p>
       {error && <p className="error">{error}</p>}
@@ -32,6 +34,7 @@ export default function Login() {
         <button className="btn" type="submit">Log in</button>
       </form>
       <p>No account? <Link to="/register">Sign up</Link></p>
+      </div>
     </div>
   );
 }

@@ -10,12 +10,20 @@ export default function Catalog() {
 
   return (
     <div>
-      <h2>Course catalog</h2>
-      <input className="search" placeholder="Search courses..." value={search} onChange={(e) => setSearch(e.target.value)} />
+      <section className="hero">
+        <h1>Pick a course. Finish it. Get the certificate.</h1>
+        <p>Watch lessons, hand in assignments, and track your progress in one place.</p>
+        <input className="search" placeholder="Search by course title" aria-label="Search courses"
+          value={search} onChange={(e) => setSearch(e.target.value)} />
+      </section>
+      <div className="section-title">
+        <h2>All courses</h2>
+        <span className="count">{shown.length} available</span>
+      </div>
       <div className="grid">
         {shown.map((c) => <CourseCard key={c.id} course={c} />)}
       </div>
-      {shown.length === 0 && <p className="muted">No courses found.</p>}
+      {shown.length === 0 && <p className="empty">No course matches "{search}". Try a shorter title.</p>}
     </div>
   );
 }

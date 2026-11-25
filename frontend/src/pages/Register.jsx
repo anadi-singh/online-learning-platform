@@ -22,7 +22,9 @@ export default function Register() {
   };
 
   return (
-    <div className="form-box">
+    <div className="auth">
+      <aside className="auth-aside"><h2>Start learning today</h2><p>Create a student account to enroll, or an instructor account to teach.</p></aside>
+      <div className="form-box">
       <h2>Create account</h2>
       {error && <p className="error">{error}</p>}
       <form onSubmit={submit}>
@@ -38,6 +40,7 @@ export default function Register() {
         <button className="btn" type="submit">Sign up</button>
       </form>
       <p>Already registered? <Link to="/login">Log in</Link></p>
+      </div>
     </div>
   );
 }

@@ -4,15 +4,22 @@ import { getInstructorCourses } from '../api/api';
 export default function InstructorDashboard() {
   const [items, setItems] = useState([]);
   useEffect(() => { getInstructorCourses().then(setItems); }, []);
+  const toGrade = items.reduce((s, c) => s + c.ungraded, 0);
 
   return (
     <div>
-      <h2>Instructor dashboard</h2>
-      <p className="muted">Course creation form and grading queue will be added here.</p>
+      <h2>My courses</h2>
+      <div className="stats">
+        <div className="stat"><strong>{items.length}</strong>courses</div>
+        <div className="stat"><strong>{toGrade}</strong>submissions to grade</div>
+      </div>
       {items.map((c) => (
-        <div className="card" key={c.id}>
-          <h3>{c.title} <span className="badge">{c.status}</span></h3>
-          <p>{c.students} students | {c.ungraded} submissions to grade</p>
+        <div className="row" key={c.id}>
+          <div className="row-main">
+            <h3>{c.title}<span className={`badge ${c.status}`}>{c.status}</span></h3>
+            <span className="muted">{c.students} students enrolled</span>
+          </div>
+          <span className={c.ungraded ? 'todo' : 'muted'}>{c.ungraded} to grade</span>
         </div>
       ))}
     </div>

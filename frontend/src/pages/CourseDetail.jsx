@@ -14,21 +14,26 @@ export default function CourseDetail() {
   const onEnroll = async () => {
     if (!user) return navigate('/login');
     await enroll(id);
-    setMsg('You are enrolled!');
+    setMsg('You are enrolled. Find this course under My learning.');
   };
 
-  if (!course) return <p>Loading...</p>;
+  if (!course) return <p className="muted">Loading course...</p>;
   return (
     <div>
-      <h2>{course.title}</h2>
-      <p className="muted">by {course.instructor}</p>
-      <p>{course.description}</p>
-      {user?.role !== 'instructor' && <button className="btn" onClick={onEnroll}>Enroll</button>}
-      {msg && <p className="success">{msg}</p>}
-      <h3>Modules</h3>
+      <header className="course-head">
+        <h1>{course.title}</h1>
+        <p className="by">Taught by {course.instructor}</p>
+        <p>{course.description}</p>
+        {user?.role !== 'instructor' && <button className="btn" onClick={onEnroll}>Enroll in this course</button>}
+        {msg && <p className="success">{msg}</p>}
+      </header>
+      <h2>Modules</h2>
       {course.modules.map((m) => (
-        <div className="card" key={m.id}>
-          <strong>{m.title}</strong> <span className="muted">(deadline: {m.deadline})</span>
+        <div className="module" key={m.id}>
+          <div className="module-top">
+            <h3>{m.title}</h3>
+            <span className="deadline">Due {m.deadline}</span>
+          </div>
           <ul>{m.lessons.map((l) => <li key={l}>{l}</li>)}</ul>
         </div>
       ))}
