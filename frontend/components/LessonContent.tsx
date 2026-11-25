@@ -27,7 +27,15 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
     if (embed) {
       return (
         <div className="ratio ratio-16x9">
-          <iframe src={embed} title={lesson.title} allowFullScreen />
+          <iframe
+            key={lesson.id}
+            src={embed}
+            title={lesson.title}
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="rounded"
+          />
         </div>
       );
     }

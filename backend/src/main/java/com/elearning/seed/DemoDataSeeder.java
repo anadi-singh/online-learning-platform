@@ -46,8 +46,14 @@ import java.util.List;
 public class DemoDataSeeder implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DemoDataSeeder.class);
-    private static final String VIDEO_1 = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
-    private static final String VIDEO_2 = "https://www.w3schools.com/html/mov_bbb.mp4";
+
+    // Public YouTube videos for the video lessons (the player embeds them; we only store the link)
+    private static final String YT_JAVA_OVERVIEW = "https://www.youtube.com/watch?v=l9AzO1FMgM8";   // Fireship - Java in 100 Seconds
+    private static final String YT_JAVA_CLASSES = "https://www.youtube.com/watch?v=8CMHkQjUNIk";    // Bill Barnum - Using Classes & Objects
+    private static final String YT_JAVA_EXCEPTIONS = "https://www.youtube.com/watch?v=cqCiz2S6hXQ"; // Appficial - Try and Catch Blocks
+    private static final String YT_SQL_KEYS = "https://www.youtube.com/watch?v=FCtGbrou5DM";        // minderchen - Tables, Primary and Foreign Keys
+    private static final String YT_PM_PROJECT = "https://www.youtube.com/watch?v=crDkzthtsHA";      // Stuart Taylor - What is a Project?
+    private static final String YT_HTML = "https://www.youtube.com/watch?v=ok-plXXHlWw";            // Fireship - HTML in 100 Seconds
 
     private final boolean enabled;
     private final String demoPassword;
@@ -95,12 +101,12 @@ public class DemoDataSeeder implements ApplicationRunner {
                         + "Watch short videos, read the notes and hand in two small programming assignments.",
                 "Programming", laura, today.minusDays(30), today.plusDays(60));
         CourseModule j1 = module(java, "Getting started");
-        Lesson j11 = lesson(j1, new VideoLesson("Welcome and course overview", 6, VIDEO_1));
+        Lesson j11 = lesson(j1, new VideoLesson("Welcome and course overview", 3, YT_JAVA_OVERVIEW));
         Lesson j12 = lesson(j1, new TextLesson("Installing the JDK and IntelliJ", 10,
                 "Install JDK 21 (Temurin) and IntelliJ IDEA Community. Create a new Maven project, "
                         + "add a class with a main method and run it. If you see 'Hello, Java' you are ready."));
         CourseModule j2 = module(java, "Object-oriented programming");
-        Lesson j21 = lesson(j2, new VideoLesson("Classes and objects", 12, VIDEO_2));
+        Lesson j21 = lesson(j2, new VideoLesson("Classes and objects", 6, YT_JAVA_CLASSES));
         Lesson j22 = lesson(j2, new TextLesson("Inheritance and polymorphism", 15,
                 "A subclass extends a superclass and inherits its fields and methods. Overriding a method lets "
                         + "each subclass behave differently while callers use the common type - that is polymorphism."));
@@ -108,7 +114,7 @@ public class DemoDataSeeder implements ApplicationRunner {
         Lesson j31 = lesson(j3, new TextLesson("Lists, sets and maps", 15,
                 "ArrayList keeps order and allows duplicates, HashSet removes duplicates, and HashMap finds a value "
                         + "by its key in constant time on average. Choose the collection by how you access the data."));
-        Lesson j32 = lesson(j3, new VideoLesson("Handling exceptions", 9, VIDEO_1));
+        Lesson j32 = lesson(j3, new VideoLesson("Handling exceptions", 5, YT_JAVA_EXCEPTIONS));
         Assignment ja1 = assignment(java, "Bank account class",
                 "Write a BankAccount class with deposit and withdraw. Withdrawing more than the balance must throw an exception.",
                 today.minusDays(5), 100);
@@ -120,7 +126,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Relational modelling, SELECT with joins, grouping and indexes, practised on a real PostgreSQL database.",
                 "Data Science", laura, today.minusDays(20), today.plusDays(70));
         CourseModule s1 = module(sql, "Relational basics");
-        Lesson s11 = lesson(s1, new VideoLesson("Tables, keys and relations", 11, VIDEO_2));
+        Lesson s11 = lesson(s1, new VideoLesson("Tables, keys and relations", 15, YT_SQL_KEYS));
         lesson(s1, new TextLesson("Normal forms in short", 12,
                 "First normal form: atomic values. Second: no partial dependency on a composite key. "
                         + "Third: no dependency between non-key columns. In practice: one fact in one place."));
@@ -136,7 +142,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Plan, run and close projects: scope, schedule, risks and agile methods.",
                 "Business", marco, today.minusDays(40), today.plusDays(30));
         CourseModule p1 = module(pm, "Planning");
-        Lesson p11 = lesson(p1, new VideoLesson("What is a project?", 7, VIDEO_1));
+        Lesson p11 = lesson(p1, new VideoLesson("What is a project?", 5, YT_PM_PROJECT));
         Lesson p12 = lesson(p1, new TextLesson("Scrum in five minutes", 8,
                 "Scrum works in short sprints. The product owner orders the backlog, the team plans a sprint, "
                         + "meets daily, shows the result in a review and improves in the retrospective."));
@@ -148,6 +154,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Build and style your first web page. This course has ended - enrollment is closed.",
                 "Programming", laura, today.minusDays(120), today.minusDays(10));
         CourseModule w1 = module(web, "HTML");
+        lesson(w1, new VideoLesson("HTML in 100 seconds", 3, YT_HTML));
         lesson(w1, new TextLesson("Your first HTML page", 10,
                 "Every page has a head and a body. Headings use h1 to h6, paragraphs use p and links use a with href."));
 
