@@ -73,11 +73,11 @@ public final class CourseDtos {
     }
 
     public record SubmissionDto(long id, String content, Instant submittedAt, boolean late, Integer grade,
-                                String feedback, Instant gradedAt, boolean passed) {
+                                String feedback, boolean passed) {
 
         public static SubmissionDto from(Submission s) {
             return new SubmissionDto(s.getId(), s.getContent(), s.getSubmittedAt(), s.isLate(), s.getGrade(),
-                    s.getFeedback(), s.getGradedAt(), s.isPassed());
+                    s.getFeedback(), s.isPassed());
         }
     }
 

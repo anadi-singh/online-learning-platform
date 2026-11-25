@@ -44,9 +44,6 @@ public class Enrollment {
     @Column(nullable = false, length = 12)
     private EnrollmentStatus status;
 
-    @Column(name = "completed_at")
-    private Instant completedAt;
-
     protected Enrollment() {
     }
 
@@ -57,12 +54,11 @@ public class Enrollment {
         this.status = EnrollmentStatus.ACTIVE;
     }
 
-    public void complete(Instant when) {
+    public void complete() {
         if (status == EnrollmentStatus.DROPPED) {
             throw new ValidationException("A dropped enrollment cannot be completed");
         }
         this.status = EnrollmentStatus.COMPLETED;
-        this.completedAt = when;
     }
 
     public void drop() {
@@ -104,7 +100,4 @@ public class Enrollment {
         return status;
     }
 
-    public Instant getCompletedAt() {
-        return completedAt;
-    }
 }

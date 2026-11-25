@@ -52,9 +52,6 @@ public class Submission {
     @Column(columnDefinition = "TEXT")
     private String feedback;
 
-    @Column(name = "graded_at")
-    private Instant gradedAt;
-
     protected Submission() {
     }
 
@@ -84,7 +81,6 @@ public class Submission {
         }
         this.grade = points;
         this.feedback = Validate.optionalText(feedback, "Feedback", 5000);
-        this.gradedAt = Instant.now();
     }
 
     public boolean isGraded() {
@@ -127,7 +123,4 @@ public class Submission {
         return feedback;
     }
 
-    public Instant getGradedAt() {
-        return gradedAt;
-    }
 }

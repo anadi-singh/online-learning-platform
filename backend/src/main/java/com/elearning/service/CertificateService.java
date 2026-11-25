@@ -55,7 +55,7 @@ public class CertificateService {
         }
 
         Instant now = Instant.now();
-        enrollment.complete(now);
+        enrollment.complete();
         Certificate certificate = certificates.save(Certificate.issueFor(enrollment, now));
         return new ProgressResult(CompletionDto.from(status), toDto(certificate), true);
     }

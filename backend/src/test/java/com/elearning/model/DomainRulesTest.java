@@ -118,9 +118,9 @@ class DomainRulesTest {
         Enrollment enrollment = new Enrollment(student, course, Instant.now());
         enrollment.drop();
         assertEquals(EnrollmentStatus.DROPPED, enrollment.getStatus());
-        assertThrows(ValidationException.class, () -> enrollment.complete(Instant.now()));
+        assertThrows(ValidationException.class, () -> enrollment.complete());
         enrollment.reactivate(Instant.now());
-        enrollment.complete(Instant.now());
+        enrollment.complete();
         assertThrows(ValidationException.class, enrollment::drop);
     }
 

@@ -56,7 +56,6 @@ export interface Submission {
   late: boolean;
   grade: number | null;
   feedback: string | null;
-  gradedAt: string | null;
   passed: boolean;
 }
 

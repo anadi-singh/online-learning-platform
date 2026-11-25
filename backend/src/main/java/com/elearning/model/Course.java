@@ -59,9 +59,6 @@ public class Course {
     @Column(name = "pass_mark_percent", nullable = false)
     private int passMarkPercent = 50;
 
-    @Column(name = "created_at", nullable = false)
-    private Instant createdAt;
-
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("orderIndex ASC")
     private List<CourseModule> modules = new ArrayList<>();
@@ -76,7 +73,6 @@ public class Course {
     public Course(String title, String description, String category, Instructor instructor,
                   LocalDate startDate, LocalDate endDate, int passMarkPercent) {
         this.instructor = Validate.notNull(instructor, "Instructor");
-        this.createdAt = Instant.now();
         update(title, description, category, startDate, endDate, passMarkPercent);
     }
 
@@ -188,9 +184,6 @@ public class Course {
         return passMarkPercent;
     }
 
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
 
     public List<CourseModule> getModules() {
         return Collections.unmodifiableList(modules);
