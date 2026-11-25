@@ -22,10 +22,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -115,20 +120,14 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Programming", laura, today.minusDays(30), today.plusDays(60));
         CourseModule j1 = module(java, "Getting started");
         Lesson j11 = lesson(j1, new VideoLesson("Welcome and course overview", 3, YT_JAVA_OVERVIEW));
-        Lesson j12 = lesson(j1, new TextLesson("Installing the JDK and IntelliJ", 10,
-                "Install JDK 21 (Temurin) and IntelliJ IDEA Community. Create a new Maven project, "
-                        + "add a class with a main method and run it. If you see 'Hello, Java' you are ready."));
+        Lesson j12 = lesson(j1, new TextLesson("Installing the JDK and IntelliJ", 10, reading("java-setup")));
         Lesson j13 = lesson(j1, new VideoLesson("Setting up IntelliJ step by step", 5, YT_JAVA_SETUP));
         CourseModule j2 = module(java, "Object-oriented programming");
         Lesson j21 = lesson(j2, new VideoLesson("Classes and objects", 6, YT_JAVA_CLASSES));
-        Lesson j22 = lesson(j2, new TextLesson("Inheritance and polymorphism", 15,
-                "A subclass extends a superclass and inherits its fields and methods. Overriding a method lets "
-                        + "each subclass behave differently while callers use the common type - that is polymorphism."));
+        Lesson j22 = lesson(j2, new TextLesson("Inheritance and polymorphism", 15, reading("java-inheritance")));
         Lesson j23 = lesson(j2, new VideoLesson("Inheritance and polymorphism in code", 31, YT_JAVA_INHERITANCE));
         CourseModule j3 = module(java, "Collections and exceptions");
-        Lesson j31 = lesson(j3, new TextLesson("Lists, sets and maps", 15,
-                "ArrayList keeps order and allows duplicates, HashSet removes duplicates, and HashMap finds a value "
-                        + "by its key in constant time on average. Choose the collection by how you access the data."));
+        Lesson j31 = lesson(j3, new TextLesson("Lists, sets and maps", 15, reading("java-collections")));
         Lesson j33 = lesson(j3, new VideoLesson("List, Set and Map in practice", 11, YT_JAVA_COLLECTIONS));
         Lesson j32 = lesson(j3, new VideoLesson("Handling exceptions", 5, YT_JAVA_EXCEPTIONS));
         Assignment ja1 = assignment(java, "Bank account class",
@@ -143,14 +142,10 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Data Science", laura, today.minusDays(20), today.plusDays(70));
         CourseModule s1 = module(sql, "Relational basics");
         Lesson s11 = lesson(s1, new VideoLesson("Tables, keys and relations", 15, YT_SQL_KEYS));
-        lesson(s1, new TextLesson("Normal forms in short", 12,
-                "First normal form: atomic values. Second: no partial dependency on a composite key. "
-                        + "Third: no dependency between non-key columns. In practice: one fact in one place."));
+        lesson(s1, new TextLesson("Normal forms in short", 12, reading("sql-normal-forms")));
         lesson(s1, new VideoLesson("Normalization walkthrough", 4, YT_SQL_NORMALIZATION));
         CourseModule s2 = module(sql, "Querying");
-        lesson(s2, new TextLesson("JOIN, GROUP BY and HAVING", 20,
-                "INNER JOIN keeps matching rows, LEFT JOIN keeps all rows of the left table. GROUP BY builds groups "
-                        + "for aggregate functions such as COUNT and AVG; HAVING filters groups after aggregation."));
+        lesson(s2, new TextLesson("JOIN, GROUP BY and HAVING", 20, reading("sql-joins")));
         lesson(s2, new VideoLesson("JOIN types visualised", 7, YT_SQL_JOINS));
         lesson(s2, new VideoLesson("GROUP BY and HAVING by example", 8, YT_SQL_GROUP_BY));
         assignment(sql, "Design a schema", "Draw an E/R diagram for a small library and write the CREATE TABLE statements.",
@@ -162,9 +157,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Business", marco, today.minusDays(40), today.plusDays(30));
         CourseModule p1 = module(pm, "Planning");
         Lesson p11 = lesson(p1, new VideoLesson("What is a project?", 5, YT_PM_PROJECT));
-        Lesson p12 = lesson(p1, new TextLesson("Scrum in five minutes", 8,
-                "Scrum works in short sprints. The product owner orders the backlog, the team plans a sprint, "
-                        + "meets daily, shows the result in a review and improves in the retrospective."));
+        Lesson p12 = lesson(p1, new TextLesson("Scrum in five minutes", 8, reading("pm-scrum")));
         Lesson p13 = lesson(p1, new VideoLesson("Scrum explained", 8, YT_PM_SCRUM));
         Assignment pa1 = assignment(pm, "Project charter", "Write a one-page charter for a project of your choice.",
                 today.minusDays(10), 20);
@@ -175,13 +168,10 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Programming", laura, today.minusDays(120), today.minusDays(10));
         CourseModule w1 = module(web, "HTML");
         lesson(w1, new VideoLesson("HTML in 100 seconds", 3, YT_HTML));
-        lesson(w1, new TextLesson("Your first HTML page", 10,
-                "Every page has a head and a body. Headings use h1 to h6, paragraphs use p and links use a with href."));
+        lesson(w1, new TextLesson("Your first HTML page", 10, reading("web-first-page")));
         CourseModule w2 = module(web, "CSS");
         lesson(w2, new VideoLesson("CSS in 100 seconds", 3, YT_CSS));
-        lesson(w2, new TextLesson("Selectors and the box model", 10,
-                "A selector picks elements (p, .class, #id) and the rules inside the braces style them. Every element "
-                        + "is a box: content, then padding, then border, then margin."));
+        lesson(w2, new TextLesson("Selectors and the box model", 10, reading("web-css-box-model")));
 
         // ---------------------------------------------------------------- Python course (new, nobody enrolled yet)
         Course python = course("Python for Beginners",
@@ -190,23 +180,15 @@ public class DemoDataSeeder implements ApplicationRunner {
                 "Programming", laura, today.minusDays(7), today.plusDays(80));
         CourseModule py1 = module(python, "First steps");
         lesson(py1, new VideoLesson("Python in 100 seconds", 3, YT_PY_OVERVIEW));
-        lesson(py1, new TextLesson("Variables and data types", 10,
-                "A variable is a name for a value: age = 21. Python works out the type itself - int, float, str or bool - "
-                        + "and type(age) tells you which one you have."));
+        lesson(py1, new TextLesson("Variables and data types", 10, reading("py-variables")));
         lesson(py1, new VideoLesson("Variables and data types explained", 14, YT_PY_VARIABLES));
         CourseModule py2 = module(python, "Control flow");
-        lesson(py2, new TextLesson("Loops", 10,
-                "A for loop walks through a sequence: for name in names. A while loop repeats as long as a condition "
-                        + "is true. break leaves a loop early, continue skips to the next round."));
+        lesson(py2, new TextLesson("Loops", 10, reading("py-loops")));
         lesson(py2, new VideoLesson("For and while loops", 11, YT_PY_LOOPS));
         CourseModule py3 = module(python, "Functions and collections");
-        lesson(py3, new TextLesson("Functions", 10,
-                "def defines a function with parameters; return sends a result back. Small functions with clear names "
-                        + "make a program easier to read and to test."));
+        lesson(py3, new TextLesson("Functions", 10, reading("py-functions")));
         lesson(py3, new VideoLesson("Writing your own functions", 10, YT_PY_FUNCTIONS));
-        lesson(py3, new TextLesson("Lists and dictionaries", 12,
-                "A list keeps values in order: scores = [3, 7, 9]. A dictionary maps keys to values: "
-                        + "ages = {'Mia': 23}. Use a list for sequences and a dictionary for lookups by name."));
+        lesson(py3, new TextLesson("Lists and dictionaries", 12, reading("py-lists-dicts")));
         lesson(py3, new VideoLesson("Lists and dictionaries in practice", 11, YT_PY_LISTS));
         assignment(python, "Word counter",
                 "Write a function that takes a text and returns a dictionary with how often each word appears.",
@@ -250,6 +232,15 @@ public class DemoDataSeeder implements ApplicationRunner {
     }
 
     // ---------------------------------------------------------------- helpers
+
+    /** Reading text for a TEXT lesson, from src/main/resources/seed/readings/{name}.md */
+    private static String reading(String name) {
+        try (InputStream in = new ClassPathResource("seed/readings/" + name + ".md").getInputStream()) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8).trim();
+        } catch (IOException e) {
+            throw new UncheckedIOException("Missing demo reading: " + name, e);
+        }
+    }
 
     private <T extends User> T account(T user) {
         user.setPasswordHash(passwordEncoder.encode(demoPassword));
