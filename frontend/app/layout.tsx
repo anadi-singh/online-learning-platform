@@ -35,9 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <footer className="container site-footer">
             <span>
-              Built by Anadi, Rishab, Jay, Vaibhav, Om and Heba at SRH Hochschule Heidelberg.
-            </span>
-            <span>
               <Link href="/courses">Courses</Link> · <Link href="/verify">Check a certificate</Link>
             </span>
           </footer>
