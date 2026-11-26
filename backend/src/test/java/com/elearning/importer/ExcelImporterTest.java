@@ -57,6 +57,21 @@ class ExcelImporterTest {
         assertHasError(second, "Students", "already exists");
     }
 
+    /** The demo imports the file with errors and then the big file, so the two must not share any email. */
+    @Test
+    void fileWithErrorsSharesNoEmailsWithNormalFile() throws Exception {
+        ImportPlan normal = new ExcelImporter().read(
+                new ByteArrayInputStream(new SampleDataGenerator().generate(1000, false)), Set.of());
+        ImportPlan withErrors = new ExcelImporter().read(
+                new ByteArrayInputStream(new SampleDataGenerator().generate(200, true)), Set.of());
+
+        Set<String> emails = new java.util.HashSet<>();
+        normal.students.forEach(s -> emails.add(s.email()));
+        normal.instructors.forEach(i -> emails.add(i.email()));
+        withErrors.students.forEach(s -> assertTrue(!emails.contains(s.email()), "shared email " + s.email()));
+        withErrors.instructors.forEach(i -> assertTrue(!emails.contains(i.email()), "shared email " + i.email()));
+    }
+
     private static void assertHasError(ImportPlan plan, String sheet, String messagePart) {
         boolean found = false;
         for (RowError e : plan.errors) {

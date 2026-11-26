@@ -9,7 +9,6 @@ import com.elearning.model.Course;
 import com.elearning.model.CourseModule;
 import com.elearning.model.Instructor;
 import com.elearning.model.Lesson;
-import com.elearning.model.Role;
 import com.elearning.model.Submission;
 import com.elearning.model.TextLesson;
 import com.elearning.model.VideoLesson;
@@ -25,7 +24,6 @@ import com.elearning.repository.CourseRepository;
 import com.elearning.repository.InstructorRepository;
 import com.elearning.repository.LessonRepository;
 import com.elearning.repository.SubmissionRepository;
-import com.elearning.security.AppUserDetails;
 import com.elearning.security.CurrentUser;
 import com.elearning.web.dto.CourseDtos.AssignmentRequest;
 import com.elearning.web.dto.CourseDtos.CourseRequest;
@@ -39,7 +37,8 @@ import java.util.List;
 
 /**
  * Instructor actions: CRUD for courses, modules, lessons and assignments, plus grading.
- * Every method checks ownership: an instructor can only change their own courses (admins can change all).
+ * Every method checks ownership: an instructor can only change their own courses.
+ * (Admins never get here: SecurityConfig allows /api/instructor/** for the INSTRUCTOR role only.)
  */
 @Service
 public class InstructorService {
@@ -233,11 +232,7 @@ public class InstructorService {
     }
 
     private void requireOwner(Course course) {
-        AppUserDetails user = currentUser.require();
-        if (user.getRole() == Role.ADMIN) {
-            return;
-        }
-        if (!course.isTaughtBy(user.getId())) {
+        if (!course.isTaughtBy(currentUser.id())) {
             throw new ForbiddenException("You can only change your own courses");
         }
     }

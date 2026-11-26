@@ -78,6 +78,9 @@ public class SampleDataGenerator {
         int instructorCount = Math.max(3, studentCount / 100);
         int courseCount = Math.max(5, studentCount / 50);
         LocalDate today = AppTime.today();
+        // The same seed produces the same names in every file, so the file with errors gets its own email
+        // domain. Otherwise importing it and then the 10,000 file would reject the shared instructors.
+        String domain = includeInvalidRows ? "errors.example.org" : "example.org";
 
         try (SXSSFWorkbook wb = new SXSSFWorkbook(500)) {
             // ---------------- Instructors
@@ -86,7 +89,7 @@ public class SampleDataGenerator {
                 String first = pick(random, FIRST_NAMES);
                 String last = pick(random, LAST_NAMES);
                 row(instructors, "I" + i, first, last,
-                        (first + "." + last + ".i" + i + "@staff.example.org").toLowerCase(),
+                        (first + "." + last + ".i" + i + "@staff." + domain).toLowerCase(),
                         pick(random, DEPARTMENTS));
             }
 
@@ -97,7 +100,7 @@ public class SampleDataGenerator {
                 String last = pick(random, LAST_NAMES);
                 LocalDate dob = today.minusYears(18 + random.nextInt(15)).minusDays(random.nextInt(365));
                 row(students, "S" + i, first, last,
-                        (first.charAt(0) + "." + last + i + "@learn.example.org").toLowerCase(), dob.toString());
+                        (first.charAt(0) + "." + last + i + "@learn." + domain).toLowerCase(), dob.toString());
             }
 
             // ---------------- Courses, modules, lessons, assignments
@@ -176,9 +179,9 @@ public class SampleDataGenerator {
     private void addInvalidRows(Sheet instructors, Sheet students, Sheet courses, Sheet modules, Sheet lessons,
                                 Sheet assignments, Sheet enrollments, LocalDate today) {
         row(students, "BAD1", "Anna", "Broken", "anna@@mail", "2001-04-01");                 // invalid email
-        row(students, "BAD2", "Max", "Copy", "bad.copy@learn.example.org", "2000-01-01");
-        row(students, "BAD3", "Max", "Copy", "bad.copy@learn.example.org", "2000-01-01");   // duplicate email
-        row(students, "BAD4", "", "Nameless", "nameless@learn.example.org", "2000-01-01");  // missing first name
+        row(students, "BAD2", "Max", "Copy", "bad.copy@learn.errors.example.org", "2000-01-01");
+        row(students, "BAD3", "Max", "Copy", "bad.copy@learn.errors.example.org", "2000-01-01"); // duplicate email
+        row(students, "BAD4", "", "Nameless", "nameless@learn.errors.example.org", "2000-01-01"); // missing first name
         row(instructors, "BADI1", "Ida", "Future", "not-an-email", "Design");             // invalid email
         row(courses, "BADC1", "Time travel", "End before start", "Programming", "I1",
                 today.toString(), today.minusDays(10).toString());                         // end before start
