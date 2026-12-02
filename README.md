@@ -220,4 +220,4 @@ Create other sizes in the admin page, or run `SampleDataGenerator.main` in Intel
 | `Connection refused` / timeout to Supabase | use the **session pooler** URL, check `sslmode=require`, check the project is not paused |
 | `FATAL: too many connections` | lower `DB_POOL_SIZE`; stop backends you are not using |
 | Frontend shows "Request failed" everywhere | the backend is not running on port 8080 (or set `BACKEND_URL`) |
-| Imported users cannot log in | by design: admin → Users → **Activate** sets a passwords |
+| Imported users cannot log in | by design: admin → Users → **Activate** sets a password |
