@@ -1,5 +1,7 @@
 # eLearn – Online Learning Platform
 
+Vercel frontend: https://github.com/anadi-singh/online-learning-platform
+
 SRH Hochschule Heidelberg · exam project · topic #4 "Online Learning Platform"
 Team: Anadi, Rishab, Jay, Vaibhav, Om, Heba
 
